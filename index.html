@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>GL Coffee — кав'ярня та бар у Desna Residence</title>
+<meta name="description" content="GL Coffee — кав'ярня та бар у Desna Residence: якісна та смачна кава, свіжа випічка та десерти, солодощі без цукру, коктейлі на основі кави.">
+<meta name="theme-color" content="#16151A">
+<meta property="og:title" content="GL Coffee — кав'ярня та бар у Desna Residence">
+<meta property="og:description" content="Якісна та смачна кава, свіжа випічка та десерти, солодощі без цукру, коктейлі на основі кави.">
+<meta property="og:image" content="img/coffee/paris-brest.jpg">
+<link rel="icon" type="image/png" href="img/logo.png">
+<link rel="apple-touch-icon" href="img/logo.png">
+<link rel="preload" href="img/coffee/paris-brest.jpg" as="image" fetchpriority="high">
+<link rel="preload" href="fonts/unbounded-800-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{
+  --bg:#121114;
+  --surface:#1B1A1F;
+  --surface-2:#232128;
+  --ink:#F4F0EA;
+  --muted:#A39C95;
+  --line:#2C2A31;
+  --graphite:#16151A;
+  --cta:#F25A24;
+  --cta-2:#E14A15;
+  --price:#FF8752;
+  --brand:#6D77FF;
+  --peach:#3A2721;
+  --ok:#11905A;
+  --shadow-sm:0 2px 10px -4px rgba(0,0,0,.5);
+  --shadow:0 18px 50px -24px rgba(0,0,0,.85);
+  --radius:20px;
+  --header-h:66px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 64px);-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:400 16px/1.55 Onest,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s;
+}
+body.locked{overflow:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 16px}
+@media (min-width:768px){.wrap{padding:0 32px}}
+h1,h2,h3,.display{font-family:Unbounded,Onest,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;font-weight:700}
+.muted{color:var(--muted)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;
+  padding:15px 26px;font-weight:600;font-size:16px;white-space:nowrap;text-align:center;
+  transition:transform .2s,background .2s,box-shadow .2s,border-color .2s;
+}
+.btn:active{transform:scale(.97)}
+.btn-cta{background:var(--cta);color:#fff;box-shadow:0 14px 30px -14px var(--cta)}
+.btn-cta:hover{background:var(--cta-2)}
+.btn-ghost{background:var(--surface);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--ink)}
+.btn-glass{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.22)}
+.btn-glass:hover{background:rgba(255,255,255,.18)}
+.btn-block{width:100%}
+.btn small{font-weight:500;opacity:.85}
+.icon-btn{
+  position:relative;width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--surface);
+  display:grid;place-items:center;flex:none;transition:border-color .2s;
+}
+.icon-btn:hover{border-color:var(--ink)}
+.icon-btn svg{width:20px;height:20px}
+/* ---------- header ---------- */
+header.nav{
+  position:sticky;top:0;z-index:50;height:var(--header-h);
+  background:color-mix(in srgb,var(--bg) 84%,transparent);
+  backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);
+  border-bottom:1px solid transparent;transition:border-color .3s;
+}
+header.nav.scrolled{border-bottom-color:var(--line)}
+.nav-inner{display:flex;align-items:center;gap:14px;height:100%}
+.logo{display:flex;align-items:center;gap:10px;flex:none}
+.logo img{width:42px;height:42px;border-radius:12px;background:#fff;box-shadow:var(--shadow-sm)}
+.logo b{font-family:Unbounded,sans-serif;font-weight:800;font-size:19px;letter-spacing:-.02em;display:block;line-height:1;color:var(--ink)}
+
+/* ---------- hero carousel ---------- */
+.hero{background:#0A0A0B;color:#F7F2EC;position:relative;overflow:hidden;padding:0}
+.car{position:relative}
+.car-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.car-track::-webkit-scrollbar{display:none}
+.slide{position:relative;flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;isolation:isolate;
+  height:clamp(540px,calc(100svh - var(--header-h) - 70px),760px)}
+.slide-photo{position:absolute;left:0;right:0;top:0;height:74%;z-index:-1;
+  -webkit-mask-image:linear-gradient(180deg,#000 48%,transparent 100%);mask-image:linear-gradient(180deg,#000 48%,transparent 100%)}
+.slide-photo img{width:100%;height:100%;object-fit:cover;filter:brightness(.92) contrast(1.2) saturate(1.25);transform:scale(1.16);transition:transform 7s cubic-bezier(.2,.6,.2,1)}
+.slide.active .slide-photo img{transform:scale(1.04)}
+/* light photos: vignette sinks the table and tray into black so only the food stays lit */
+.slide-photo::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 72% at 50% 46%,transparent 28%,rgba(10,10,11,.62) 60%,#0A0A0B 88%)}
+.slide.dark .slide-photo::after{background:radial-gradient(120% 90% at 50% 50%,transparent 45%,rgba(10,10,11,.5) 80%)}
+.slide-copy{position:absolute;left:0;right:0;bottom:0;padding:0 20px 92px}
+.slide-kicker{display:block;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#FFB38C;margin-bottom:10px}
+.slide h2{font-size:clamp(32px,8.6vw,66px);font-weight:800;line-height:1.02;max-width:620px;text-wrap:balance}
+.slide p{margin:12px 0 0;opacity:.75;max-width:460px;font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.slide-buy{display:flex;align-items:center;gap:14px;margin-top:18px}
+.slide .btn-cta{padding:14px 22px}
+.car-ui{position:absolute;left:20px;right:20px;bottom:28px;display:flex;align-items:center;gap:12px;z-index:2;pointer-events:none}
+.car-ui > *{pointer-events:auto}
+.dots{display:flex;gap:6px}
+.dots button{position:relative;width:30px;height:4px;padding:0;border:0;border-radius:2px;background:rgba(255,255,255,.22);overflow:hidden}
+.dots button::before{content:"";position:absolute;inset:-12px 0}
+.dots button i{position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}
+.dots button.done i{transform:scaleX(1)}
+.dots button.on i{animation:prog var(--dur,6s) linear forwards}
+.car.paused .dots button.on i{animation-play-state:paused}
+@keyframes prog{to{transform:scaleX(1)}}
+.car-arrows{display:none;gap:8px;margin-left:auto}
+.car-arrows button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;display:grid;place-items:center;backdrop-filter:blur(8px)}
+.car-arrows button:hover{background:rgba(255,255,255,.14)}
+.car-arrows svg{width:20px;height:20px}
+@media (min-width:960px){
+  .slide{height:min(680px,calc(100vh - var(--header-h) - 70px))}
+  .slide-photo{left:30%;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
+  .slide-photo::after{background:radial-gradient(75% 85% at 55% 50%,transparent 30%,rgba(10,10,11,.6) 62%,#0A0A0B 92%)}
+  .slide-copy{top:0;display:flex;flex-direction:column;justify-content:center;padding:0 0 40px max(32px,calc((100vw - 1240px)/2 + 32px));max-width:min(760px,56%)}
+  .car-ui{left:max(32px,calc((100vw - 1240px)/2 + 32px));right:max(32px,calc((100vw - 1240px)/2 + 32px));bottom:36px}
+  .car-arrows{display:flex}
+}
+/* ---------- sections ---------- */
+section{padding:64px 0}
+@media (min-width:960px){section{padding:88px 0}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 32px;margin-bottom:28px}
+.sec-head h2{font-size:clamp(28px,4.2vw,46px)}
+.sec-head p{margin:10px 0 0;color:var(--muted);max-width:560px}
+.kicker{display:block;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cta);margin-bottom:10px}
+
+/* ---------- photo banners ---------- */
+.banners{display:grid;gap:16px}
+@media (min-width:900px){.banners{grid-template-columns:1.5fr 1fr}}
+.banner{position:relative;overflow:hidden;border-radius:28px;min-height:320px;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;color:#fff;isolation:isolate}
+.banner > img,.banner > video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s}
+.banner:hover > img,.banner:hover > video{transform:scale(1.04)}
+.banner::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(16,15,18,0) 25%,rgba(16,15,18,.86) 100%)}
+.banner h3{font-size:clamp(24px,3vw,36px);max-width:520px}
+.banner p{margin:10px 0 0;max-width:440px;opacity:.85}
+.banner .btn{margin-top:18px;align-self:flex-start}
+.banners .banner{min-height:440px}
+/* ---------- services carousel ---------- */
+.svc-arrows{display:none;gap:8px}
+@media (min-width:960px){.svc-arrows{display:flex}}
+.svc-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin:0 -16px;padding:0 16px;scroll-padding:0 16px}
+@media (min-width:768px){.svc-track{margin:0 -32px;padding:0 32px;scroll-padding:0 32px}}
+.svc-track::-webkit-scrollbar{display:none}
+.svc-track .banner{flex:0 0 min(76vw,300px);aspect-ratio:9/14;min-height:0;padding:22px;scroll-snap-align:start}
+.svc-track h3{font-size:22px}
+/* ---------- contacts ---------- */
+.cta-box{
+  position:relative;overflow:hidden;border-radius:32px;background:var(--graphite);color:#F7F2EC;
+  padding:36px 22px;display:grid;gap:28px;align-items:center;
+}
+@media (min-width:900px){.cta-box{grid-template-columns:1.2fr 1fr;padding:60px}}
+.cta-box h2{font-size:clamp(28px,4vw,46px)}
+.cta-box > div > p{opacity:.72;margin:14px 0 0;max-width:460px}
+.cta-actions{display:grid;gap:10px}
+
+/* ---------- footer ---------- */
+footer{padding:48px 0 calc(32px + env(safe-area-inset-bottom));border-top:1px solid var(--line);margin-top:64px}
+.foot{display:grid;gap:28px}
+@media (min-width:800px){.foot{grid-template-columns:1.6fr 1fr 1fr 1fr}}
+.foot h4{margin:0 0 12px;font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.foot ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:15px}
+.foot a:hover{color:var(--cta)}
+.copy{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:36px;color:var(--muted);font-size:13px}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="logo" aria-label="GL Coffee — на початок">
+      <img src="img/logo.png" alt="" width="42" height="42">
+      <span><b>GL Coffee</b></span>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" aria-roledescription="carousel" aria-label="Фото GL Coffee">
+  <h1 class="sr-only">GL Coffee — кав'ярня та бар у Desna Residence</h1>
+  <div class="car" id="car">
+    <div class="car-track" id="carTrack"></div>
+    <div class="car-ui">
+      <div class="dots" id="carDots"></div>
+      <div class="car-arrows">
+        <button type="button" data-car="-1" aria-label="Попереднє фото"><svg><use href="#i-left"/></svg></button>
+        <button type="button" data-car="1" aria-label="Наступне фото"><svg><use href="#i-right"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BANNERS -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="banners">
+      <div class="banner reveal">
+        <img src="img/coffee/macarons.jpg" alt="Макарон у GL Coffee" loading="lazy">
+        <span class="kicker" style="color:#FFB38C">GL Coffee</span>
+        <h3>Свіжа випічка та десерти</h3>
+        <a href="https://instagram.com/gl__coffee" class="btn btn-cta" target="_blank" rel="noopener">Дивитись в Instagram</a>
+      </div>
+      <div class="banner reveal">
+        <img src="img/coffee/latte.jpg" alt="Чашка кави з латте-артом у GL Coffee" style="object-position:50% 35%" loading="lazy">
+        <span class="kicker" style="color:#FFB38C">Кав'ярня / бар</span>
+        <h3>Кращий флетвайт</h3>
+        <p>Солодощі без цукру та коктейлі на основі кави.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" style="padding-top:0" aria-roledescription="carousel" aria-label="Про GL Coffee">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Про нас</h2>
+      <div class="svc-arrows">
+        <button type="button" class="icon-btn" data-svc="-1" aria-label="Попередня картка"><svg><use href="#i-left"/></svg></button>
+        <button type="button" class="icon-btn" data-svc="1" aria-label="Наступна картка"><svg><use href="#i-right"/></svg></button>
+      </div>
+    </div>
+    <div class="svc-track reveal" id="svcTrack">
+      <article class="banner">
+        <video src="img/services/karaoke.mp4" poster="img/services/karaoke.jpg" muted loop playsinline preload="none" aria-label="Караоке у GL Coffee"></video>
+        <h3>Караоке без майдану</h3>
+      </article>
+      <article class="banner">
+        <img src="img/services/coworking.jpg" alt="Гість малює за дитячим столиком у GL Coffee" style="object-position:62% 50%" loading="lazy">
+        <h3>Коворкінг для ітішників</h3>
+      </article>
+      <article class="banner">
+        <video src="img/services/chickens.mp4" poster="img/services/chickens.jpg" muted loop playsinline preload="none" aria-label="Гостя у капелюсі-курці біля вітрини"></video>
+        <h3>Свіжі курочки</h3>
+      </article>
+      <article class="banner">
+        <img src="img/services/listen.jpg" alt="Гість за барною стійкою GL Coffee" loading="lazy">
+        <h3>Тут вас вислухають</h3>
+      </article>
+      <article class="banner">
+        <video src="img/services/guests.mp4" poster="img/services/guests.jpg" muted loop playsinline preload="none" aria-label="Гостя у хутряній шапці біля вітрини"></video>
+        <h3>Стильні гості</h3>
+      </article>
+      <article class="banner">
+        <img src="img/services/sparklers.jpg" alt="Гості з бенгальськими вогнями" loading="lazy">
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<section id="contacts">
+  <div class="wrap">
+    <div class="cta-box reveal">
+      <div>
+        <span class="kicker">Контакти</span>
+        <h2>Кав'ярня / бар Desna Residence</h2>
+        <p>Якісна та смачна кава, свіжа випічка та десерти, солодощі без цукру, коктейлі на основі кави.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-cta btn-block" href="https://instagram.com/gl__coffee" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#i-insta"/></svg>@gl__coffee</a>
+        <a class="btn btn-glass btn-block" href="https://g.co/kgs/Knacp7" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#i-pin"/></svg>GL Coffee у Google</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#top" class="logo"><img src="img/logo.png" alt="" width="42" height="42"><span><b>GL Coffee</b></span></a>
+        <p class="muted" style="max-width:340px;margin:14px 0 0">Кав'ярня / бар Desna Residence.</p>
+      </div>
+      <div><h4>Ми в мережі</h4><ul><li><a href="https://instagram.com/gl__coffee" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://g.co/kgs/Knacp7" target="_blank" rel="noopener">Google</a></li></ul></div>
+    </div>
+    <div class="copy"><span>© <span id="year"></span> GL Coffee</span></div>
+  </div>
+</footer>
+
+<script>
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+
+/* ---------- hero carousel ---------- */
+(function(){
+  const SLIDES = [
+    { n:"Paris-Brest", d:"Фісташковий крем", img:"img/coffee/paris-brest.jpg", pos:"50% 50%", kick:"Десерти" },
+    { n:"Макарон", d:"План на осінь: не сумувати", img:"img/coffee/macarons.jpg", pos:"50% 50%", kick:"Десерти" },
+    { n:"Матча", d:"Ранок має смак матча", img:"img/coffee/matcha.jpg", pos:"50% 50%", kick:"Напої" },
+    { n:"Раф Халва", img:"img/coffee/raf-halva.jpg", pos:"50% 60%", kick:"Напої" },
+    { n:"Улюблене місце", d:"Кава. Люди.", img:"img/coffee/latte.jpg", pos:"50% 50%", kick:"GL Coffee" },
+  ];
+  const DUR = 6000, car = $("#car"), track = $("#carTrack"), dots = $("#carDots");
+  track.innerHTML = SLIDES.map((s, k) => {
+    return `<article class="slide${s.dark ? " dark" : ""}" aria-roledescription="slide" aria-label="${k + 1} з ${SLIDES.length}">
+      <div class="slide-photo"><img src="${s.img}" alt="${esc(s.n)}" style="object-position:${s.pos}" ${k < 2 ? `fetchpriority="${k ? "auto" : "high"}"` : `loading="lazy"`} decoding="async"></div>
+      <div class="slide-copy">
+        <span class="slide-kicker">${esc(s.kick)}</span>
+        <h2>${esc(s.n)}</h2>
+        ${s.d ? `<p>${esc(s.d)}</p>` : ""}
+        <div class="slide-buy"><a class="btn btn-cta" href="https://instagram.com/gl__coffee" target="_blank" rel="noopener">Instagram</a></div>
+      </div>
+    </article>`;
+  }).join("");
+  dots.innerHTML = SLIDES.map((s, k) => `<button type="button" aria-label="Слайд ${k + 1}: ${esc(s.n)}"><i></i></button>`).join("");
+  car.style.setProperty("--dur", DUR + "ms");
+
+  let idx = 0, timer, holdUntil = 0;
+  const slides = $$(".slide", track), dotBtns = $$("button", dots);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function mark(i){
+    idx = i;
+    slides.forEach((s, k) => s.classList.toggle("active", k === i));
+    dotBtns.forEach((d, k) => {
+      d.classList.toggle("done", k < i); d.classList.remove("on");
+      if (k === i){ void d.offsetWidth; d.classList.add("on"); }
+    });
+  }
+  function go(i){
+    i = (i + slides.length) % slides.length;
+    track.scrollTo({ left: i * track.clientWidth, behavior: reduce ? "auto" : "smooth" });
+    mark(i); schedule();
+  }
+  function schedule(){
+    clearTimeout(timer);
+    if (reduce) return;
+    timer = setTimeout(() => {
+      if (Date.now() < holdUntil || car.classList.contains("paused") || document.hidden) return schedule();
+      go(idx + 1);
+    }, DUR);
+  }
+  let st;
+  track.addEventListener("scroll", () => {
+    clearTimeout(st);
+    st = setTimeout(() => { const i = Math.round(track.scrollLeft / track.clientWidth); if (i !== idx){ mark(i); schedule(); } }, 90);
+  }, { passive:true });
+  track.addEventListener("pointerdown", () => { holdUntil = Date.now() + 8000; });
+  car.addEventListener("mouseenter", () => car.classList.add("paused"));
+  car.addEventListener("mouseleave", () => { car.classList.remove("paused"); schedule(); });
+  dotBtns.forEach((d, k) => d.onclick = () => go(k));
+  $$("[data-car]").forEach(b => b.onclick = () => go(idx + +b.dataset.car));
+  addEventListener("resize", () => track.scrollTo({ left: idx * track.clientWidth }));
+  mark(0); schedule();
+})();
+
+/* ---------- services carousel ---------- */
+(function(){
+  const track = $("#svcTrack"), reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  $$("[data-svc]").forEach(b => b.onclick = () => {
+    const step = track.firstElementChild.offsetWidth + 16;
+    const end = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+    const left = +b.dataset.svc > 0 && end ? 0 : track.scrollLeft + step * b.dataset.svc;
+    track.scrollTo({ left, behavior: reduce ? "auto" : "smooth" });
+  });
+  if (reduce) return;
+  const seen = new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) en.target.play().catch(() => {}); else en.target.pause();
+  }), { threshold:.6 });
+  $$("video", track).forEach(v => seen.observe(v));
+})();
+
+/* ---------- header, reveal ---------- */
+const onScroll = () => $("#nav").classList.toggle("scrolled", scrollY > 8);
+addEventListener("scroll", onScroll, { passive:true });
+const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold:.12 });
+$$(".reveal").forEach(el => io.observe(el));
+
+$("#year").textContent = new Date().getFullYear();
+onScroll();
+</script>
+</body>
+</html>
