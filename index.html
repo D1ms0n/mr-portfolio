@@ -1,406 +1,365 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>GL Coffee — кав'ярня та бар у Desna Residence</title>
-<meta name="description" content="GL Coffee — кав'ярня та бар у Desna Residence: якісна та смачна кава, свіжа випічка та десерти, солодощі без цукру, коктейлі на основі кави.">
-<meta name="theme-color" content="#16151A">
-<meta property="og:title" content="GL Coffee — кав'ярня та бар у Desna Residence">
-<meta property="og:description" content="Якісна та смачна кава, свіжа випічка та десерти, солодощі без цукру, коктейлі на основі кави.">
-<meta property="og:image" content="img/coffee/paris-brest.jpg">
-<link rel="icon" type="image/png" href="img/logo.png">
-<link rel="apple-touch-icon" href="img/logo.png">
-<link rel="preload" href="img/coffee/paris-brest.jpg" as="image" fetchpriority="high">
-<link rel="preload" href="fonts/unbounded-800-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<title>Mariia Reznichenko — Media Creator</title>
+<meta name="description" content="Mariia Reznichenko, media creator: film direction and production, camera, and editing. Narratives and feelings that unfold through visuals, sounds and silences.">
+<meta name="theme-color" content="#0E0D0F">
+<meta property="og:title" content="Mariia Reznichenko — Media Creator">
+<meta property="og:description" content="Film direction and production, camera, and editing. I can turn your vision into reality.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E0D0F'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23D7261E'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{
-  --bg:#121114;
-  --surface:#1B1A1F;
-  --surface-2:#232128;
-  --ink:#F4F0EA;
-  --muted:#A39C95;
-  --line:#2C2A31;
-  --graphite:#16151A;
-  --cta:#F25A24;
-  --cta-2:#E14A15;
-  --price:#FF8752;
-  --brand:#6D77FF;
-  --peach:#3A2721;
-  --ok:#11905A;
-  --shadow-sm:0 2px 10px -4px rgba(0,0,0,.5);
-  --shadow:0 18px 50px -24px rgba(0,0,0,.85);
-  --radius:20px;
-  --header-h:66px;
+  --bg:#0E0D0F;
+  --bg-2:#151316;
+  --surface:#1B181B;
+  --ink:#F2ECE4;
+  --muted:#9C948C;
+  --faint:#5E5852;
+  --line:#2A2629;
+  --red:#D7261E;
+  --red-soft:#F0574B;
+  --blue:#3B8FD9;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:'Onest',system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --wrap:1180px;
+  --gutter:clamp(16px,4vw,40px);
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 64px);-webkit-text-size-adjust:100%}
-body{
-  margin:0;background:var(--bg);color:var(--ink);
-  font:400 16px/1.55 Onest,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  overflow-x:hidden;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s;
-}
-body.locked{overflow:hidden}
-a{color:inherit;text-decoration:none}
-img{display:block;max-width:100%}
-button,input,textarea,select{font:inherit;color:inherit}
-button{cursor:pointer}
-.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 16px}
-@media (min-width:768px){.wrap{padding:0 32px}}
-h1,h2,h3,.display{font-family:Unbounded,Onest,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;font-weight:700}
-.muted{color:var(--muted)}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+::selection{background:var(--red);color:#fff}
 
-/* ---------- buttons ---------- */
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;
-  padding:15px 26px;font-weight:600;font-size:16px;white-space:nowrap;text-align:center;
-  transition:transform .2s,background .2s,box-shadow .2s,border-color .2s;
-}
-.btn:active{transform:scale(.97)}
-.btn-cta{background:var(--cta);color:#fff;box-shadow:0 14px 30px -14px var(--cta)}
-.btn-cta:hover{background:var(--cta-2)}
-.btn-ghost{background:var(--surface);border:1px solid var(--line)}
-.btn-ghost:hover{border-color:var(--ink)}
-.btn-glass{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.22)}
-.btn-glass:hover{background:rgba(255,255,255,.18)}
-.btn-block{width:100%}
-.btn small{font-weight:500;opacity:.85}
-.icon-btn{
-  position:relative;width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--surface);
-  display:grid;place-items:center;flex:none;transition:border-color .2s;
-}
-.icon-btn:hover{border-color:var(--ink)}
-.icon-btn svg{width:20px;height:20px}
-/* ---------- header ---------- */
-header.nav{
-  position:sticky;top:0;z-index:50;height:var(--header-h);
-  background:color-mix(in srgb,var(--bg) 84%,transparent);
-  backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);
-  border-bottom:1px solid transparent;transition:border-color .3s;
-}
-header.nav.scrolled{border-bottom-color:var(--line)}
-.nav-inner{display:flex;align-items:center;gap:14px;height:100%}
-.logo{display:flex;align-items:center;gap:10px;flex:none}
-.logo img{width:42px;height:42px;border-radius:12px;background:#fff;box-shadow:var(--shadow-sm)}
-.logo b{font-family:Unbounded,sans-serif;font-weight:800;font-size:19px;letter-spacing:-.02em;display:block;line-height:1;color:var(--ink)}
+/* film grain over everything */
+body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:50;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-4%)}60%{transform:translate(-4%,-2%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
 
-/* ---------- hero carousel ---------- */
-.hero{background:#0A0A0B;color:#F7F2EC;position:relative;overflow:hidden;padding:0}
-.car{position:relative}
-.car-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
-.car-track::-webkit-scrollbar{display:none}
-.slide{position:relative;flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;isolation:isolate;
-  height:clamp(540px,calc(100svh - var(--header-h) - 70px),760px)}
-.slide-photo{position:absolute;left:0;right:0;top:0;height:74%;z-index:-1;
-  -webkit-mask-image:linear-gradient(180deg,#000 48%,transparent 100%);mask-image:linear-gradient(180deg,#000 48%,transparent 100%)}
-.slide-photo img{width:100%;height:100%;object-fit:cover;filter:brightness(.92) contrast(1.2) saturate(1.25);transform:scale(1.16);transition:transform 7s cubic-bezier(.2,.6,.2,1)}
-.slide.active .slide-photo img{transform:scale(1.04)}
-/* light photos: vignette sinks the table and tray into black so only the food stays lit */
-.slide-photo::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 72% at 50% 46%,transparent 28%,rgba(10,10,11,.62) 60%,#0A0A0B 88%)}
-.slide.dark .slide-photo::after{background:radial-gradient(120% 90% at 50% 50%,transparent 45%,rgba(10,10,11,.5) 80%)}
-.slide-copy{position:absolute;left:0;right:0;bottom:0;padding:0 20px 92px}
-.slide-kicker{display:block;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#FFB38C;margin-bottom:10px}
-.slide h2{font-size:clamp(32px,8.6vw,66px);font-weight:800;line-height:1.02;max-width:620px;text-wrap:balance}
-.slide p{margin:12px 0 0;opacity:.75;max-width:460px;font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.slide-buy{display:flex;align-items:center;gap:14px;margin-top:18px}
-.slide .btn-cta{padding:14px 22px}
-.car-ui{position:absolute;left:20px;right:20px;bottom:28px;display:flex;align-items:center;gap:12px;z-index:2;pointer-events:none}
-.car-ui > *{pointer-events:auto}
-.dots{display:flex;gap:6px}
-.dots button{position:relative;width:30px;height:4px;padding:0;border:0;border-radius:2px;background:rgba(255,255,255,.22);overflow:hidden}
-.dots button::before{content:"";position:absolute;inset:-12px 0}
-.dots button i{position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}
-.dots button.done i{transform:scaleX(1)}
-.dots button.on i{animation:prog var(--dur,6s) linear forwards}
-.car.paused .dots button.on i{animation-play-state:paused}
-@keyframes prog{to{transform:scaleX(1)}}
-.car-arrows{display:none;gap:8px;margin-left:auto}
-.car-arrows button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;display:grid;place-items:center;backdrop-filter:blur(8px)}
-.car-arrows button:hover{background:rgba(255,255,255,.14)}
-.car-arrows svg{width:20px;height:20px}
-@media (min-width:960px){
-  .slide{height:min(680px,calc(100vh - var(--header-h) - 70px))}
-  .slide-photo{left:30%;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
-  .slide-photo::after{background:radial-gradient(75% 85% at 55% 50%,transparent 30%,rgba(10,10,11,.6) 62%,#0A0A0B 92%)}
-  .slide-copy{top:0;display:flex;flex-direction:column;justify-content:center;padding:0 0 40px max(32px,calc((100vw - 1240px)/2 + 32px));max-width:min(760px,56%)}
-  .car-ui{left:max(32px,calc((100vw - 1240px)/2 + 32px));right:max(32px,calc((100vw - 1240px)/2 + 32px));bottom:36px}
-  .car-arrows{display:flex}
-}
-/* ---------- sections ---------- */
-section{padding:64px 0}
-@media (min-width:960px){section{padding:88px 0}}
-.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 32px;margin-bottom:28px}
-.sec-head h2{font-size:clamp(28px,4.2vw,46px)}
-.sec-head p{margin:10px 0 0;color:var(--muted);max-width:560px}
-.kicker{display:block;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cta);margin-bottom:10px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 
-/* ---------- photo banners ---------- */
-.banners{display:grid;gap:16px}
-@media (min-width:900px){.banners{grid-template-columns:1.5fr 1fr}}
-.banner{position:relative;overflow:hidden;border-radius:28px;min-height:320px;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;color:#fff;isolation:isolate}
-.banner > img,.banner > video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s}
-.banner:hover > img,.banner:hover > video{transform:scale(1.04)}
-.banner::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(16,15,18,0) 25%,rgba(16,15,18,.86) 100%)}
-.banner h3{font-size:clamp(24px,3vw,36px);max-width:520px}
-.banner p{margin:10px 0 0;max-width:440px;opacity:.85}
-.banner .btn{margin-top:18px;align-self:flex-start}
-.banners .banner{min-height:440px}
-/* ---------- services carousel ---------- */
-.svc-arrows{display:none;gap:8px}
-@media (min-width:960px){.svc-arrows{display:flex}}
-.svc-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin:0 -16px;padding:0 16px;scroll-padding:0 16px}
-@media (min-width:768px){.svc-track{margin:0 -32px;padding:0 32px;scroll-padding:0 32px}}
-.svc-track::-webkit-scrollbar{display:none}
-.svc-track .banner{flex:0 0 min(76vw,300px);aspect-ratio:9/14;min-height:0;padding:22px;scroll-snap-align:start}
-.svc-track h3{font-size:22px}
-/* ---------- contacts ---------- */
-.cta-box{
-  position:relative;overflow:hidden;border-radius:32px;background:var(--graphite);color:#F7F2EC;
-  padding:36px 22px;display:grid;gap:28px;align-items:center;
-}
-@media (min-width:900px){.cta-box{grid-template-columns:1.2fr 1fr;padding:60px}}
-.cta-box h2{font-size:clamp(28px,4vw,46px)}
-.cta-box > div > p{opacity:.72;margin:14px 0 0;max-width:460px}
-.cta-actions{display:grid;gap:10px}
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:40;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(14,13,15,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:var(--serif);font-size:20px;text-decoration:none;letter-spacing:.02em}
+.logo b{color:var(--red);font-weight:400}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.nav ul a{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--muted);transition:color .2s}
+.nav ul a:hover{color:var(--ink)}
+@media (max-width:720px){.nav ul{display:none}}
 
-/* ---------- footer ---------- */
-footer{padding:48px 0 calc(32px + env(safe-area-inset-bottom));border-top:1px solid var(--line);margin-top:64px}
-.foot{display:grid;gap:28px}
-@media (min-width:800px){.foot{grid-template-columns:1.6fr 1fr 1fr 1fr}}
-.foot h4{margin:0 0 12px;font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
-.foot ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:15px}
-.foot a:hover{color:var(--cta)}
-.copy{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:36px;color:var(--muted);font-size:13px}
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 0 56px;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:
+    radial-gradient(60% 55% at 78% 30%,rgba(215,38,30,.55),transparent 70%),
+    radial-gradient(40% 45% at 12% 85%,rgba(59,143,217,.22),transparent 70%),
+    var(--bg)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;z-index:-1;background:linear-gradient(transparent,var(--bg))}
+.rec{position:absolute;top:84px;left:var(--gutter);right:var(--gutter);display:flex;justify-content:space-between;max-width:calc(var(--wrap) - 2*var(--gutter));margin:0 auto}
+.rec span{display:inline-flex;align-items:center;gap:8px}
+.rec i{width:9px;height:9px;border-radius:50%;background:var(--red);animation:blink 1.4s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.corner{position:absolute;width:22px;height:22px;border:1.5px solid rgba(242,236,228,.35)}
+.c1{top:76px;left:calc(var(--gutter) - 10px);border-right:0;border-bottom:0}
+.c2{top:76px;right:calc(var(--gutter) - 10px);border-left:0;border-bottom:0}
+.c3{bottom:28px;left:calc(var(--gutter) - 10px);border-right:0;border-top:0}
+.c4{bottom:28px;right:calc(var(--gutter) - 10px);border-left:0;border-top:0}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(54px,11.5vw,168px);line-height:.9;letter-spacing:-.02em;margin:0}
+.hero h1 em{display:block;padding-left:.9em;color:var(--red-soft)}
+.hero .tagline{display:flex;align-items:center;gap:16px;margin:28px 0 0;font-family:var(--mono);font-size:13px;letter-spacing:.3em;text-transform:uppercase}
+.hero .tagline::before{content:"";width:48px;height:1px;background:var(--ink)}
+.hero .lede{max-width:520px;margin:36px 0 0 auto;font-family:var(--serif);font-style:italic;font-size:clamp(19px,2.1vw,24px);line-height:1.45;color:#D9D1C8}
+@media (max-width:720px){.hero .lede{margin-left:0}.hero h1 em{padding-left:.5em}}
 
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+/* sections */
+section{padding:clamp(80px,12vw,150px) 0}
+.head{display:flex;align-items:baseline;gap:18px;margin-bottom:clamp(40px,6vw,72px);border-top:1px solid var(--line);padding-top:20px}
+.head h2{font-family:var(--serif);font-weight:400;font-size:clamp(36px,6vw,72px);line-height:1;margin:0;letter-spacing:-.01em}
+.head .mono:last-child{margin-left:auto}
+.head .num{color:var(--red)}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,90px);align-items:start}
+.portrait{position:relative;aspect-ratio:4/5;border-radius:4px;overflow:hidden;
+  background:
+    radial-gradient(70% 60% at 30% 25%,rgba(240,87,75,.85),transparent 65%),
+    radial-gradient(60% 60% at 80% 90%,rgba(59,143,217,.35),transparent 70%),
+    #241315}
+.portrait::after{content:"";position:absolute;inset:14px;border:1px solid rgba(255,255,255,.25)}
+.portrait .mono{position:absolute;left:24px;bottom:22px;color:rgba(255,255,255,.75)}
+.portrait .mono.tr{left:auto;right:24px;bottom:auto;top:22px}
+.about-text p{margin:0 0 1.2em;font-size:clamp(17px,1.5vw,19px);color:#CFC7BE;max-width:58ch}
+.about-text .big{font-family:var(--serif);font-size:clamp(26px,3.2vw,40px);line-height:1.25;color:var(--ink);margin-bottom:1em}
+.about-text .big em{color:var(--red-soft)}
+.pull{margin:2em 0 0;padding:28px 0 0;border-top:1px solid var(--line);font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.6vw,30px);line-height:1.35}
+.pull span{color:var(--red-soft)}
+@media (max-width:820px){.about{grid-template-columns:1fr}.portrait{max-width:420px}}
+
+/* work */
+.reel{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.shot{grid-column:span 6;text-decoration:none;color:inherit;display:block}
+.shot.wide{grid-column:span 12}
+.shot.third{grid-column:span 4}
+.frame{position:relative;aspect-ratio:16/9;border-radius:4px;overflow:hidden;background:var(--surface)}
+.shot.third .frame{aspect-ratio:4/5}
+.frame .fill{position:absolute;inset:0;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.shot:hover .fill{transform:scale(1.04)}
+.frame::before,.frame::after{content:"";position:absolute;left:0;right:0;height:9%;background:#000;z-index:2;transition:height .5s}
+.frame::before{top:0}.frame::after{bottom:0}
+.shot:hover .frame::before,.shot:hover .frame::after{height:0}
+.frame .tc{position:absolute;z-index:3;left:14px;top:14px;color:rgba(255,255,255,.8);font-size:11px}
+.frame .play{position:absolute;z-index:3;inset:0;display:grid;place-items:center;opacity:0;transition:opacity .4s}
+.frame .play span{width:64px;height:64px;border-radius:50%;border:1px solid rgba(255,255,255,.7);display:grid;place-items:center;backdrop-filter:blur(4px)}
+.frame .play span::after{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.shot:hover .play{opacity:1}
+.f1{background:radial-gradient(55% 70% at 70% 40%,#C52A1F,transparent 70%),radial-gradient(40% 50% at 15% 80%,#2E5E8C,transparent 70%),#140D0E}
+.f2{background:linear-gradient(160deg,#1E3B57,#0E1218 60%),radial-gradient(40% 40% at 70% 30%,#E8B38A,transparent)}
+.f3{background:radial-gradient(50% 60% at 40% 50%,#7A1C18,transparent 75%),linear-gradient(200deg,#2A2324,#0F0D0E)}
+.f4{background:radial-gradient(60% 50% at 50% 100%,#3B8FD9,transparent 70%),#0D1015}
+.f5{background:linear-gradient(120deg,#D7261E 0%,#5A1210 45%,#0E0D0F 80%)}
+.f6{background:radial-gradient(45% 45% at 60% 45%,#E6DED4,transparent 70%),#2A2729}
+.cap{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:14px 2px 0}
+.cap h3{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(20px,2vw,26px)}
+.cap .mono{white-space:nowrap}
+.note{margin-top:28px;color:var(--faint)}
+@media (max-width:820px){.shot,.shot.third{grid-column:span 12}.shot.third .frame{aspect-ratio:16/9}}
+
+/* skills */
+.roles{border-top:1px solid var(--line)}
+.role{display:grid;grid-template-columns:90px minmax(0,1fr) minmax(0,1.2fr);gap:24px;padding:36px 0;border-bottom:1px solid var(--line);align-items:start;transition:background .3s}
+.role:hover{background:linear-gradient(90deg,rgba(215,38,30,.08),transparent 60%)}
+.role .n{font-family:var(--mono);color:var(--red);font-size:13px;padding-top:12px}
+.role h3{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.6vw,46px);line-height:1.05}
+.role ul{list-style:none;margin:0;padding:8px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.role li,.chips li{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:#D4CCC3;background:var(--bg-2)}
+@media (max-width:820px){.role{grid-template-columns:1fr;gap:12px}.role .n{padding:0}}
+.extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,48px);margin-top:64px}
+.extras h4{margin:0 0 14px;font-weight:500}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips.gear li{border-color:rgba(59,143,217,.45)}
+.chips.soft li{color:var(--muted);background:transparent;border-style:dashed}
+@media (max-width:820px){.extras{grid-template-columns:1fr}}
+
+/* education */
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,32px)}
+.school{position:relative;padding:32px;border:1px solid var(--line);border-radius:4px;background:var(--bg-2);overflow:hidden}
+.school::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--red)}
+.school .mono{display:block;margin-bottom:16px}
+.school h3{margin:0 0 8px;font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.6vw,32px);line-height:1.15}
+.school p{margin:0;color:#CFC7BE}
+@media (max-width:720px){.edu{grid-template-columns:1fr}}
+
+/* contact */
+.contact{text-align:center;padding-bottom:clamp(60px,8vw,100px)}
+.contact .mono{display:block;margin-bottom:24px}
+.contact h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,8vw,110px);line-height:1;margin:0 auto;max-width:12ch;letter-spacing:-.02em}
+.contact h2 em{color:var(--red-soft)}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:48px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-weight:500;transition:background .25s,border-color .25s,transform .25s}
+.btn:hover{transform:translateY(-2px);border-color:var(--ink)}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+.btn.primary:hover{background:#E8352C;border-color:#E8352C}
+.btn svg{width:18px;height:18px}
+footer{border-top:1px solid var(--line);padding:26px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
-  .reveal{opacity:1;transform:none}
+  body::after,.rec i{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
 }
 </style>
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
-  <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></symbol>
-  <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 6l-6 6 6 6"/></symbol>
-  <symbol id="i-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/></symbol>
-</svg>
-
-<header class="nav" id="nav">
-  <div class="wrap nav-inner">
-    <a href="#top" class="logo" aria-label="GL Coffee — на початок">
-      <img src="img/logo.png" alt="" width="42" height="42">
-      <span><b>GL Coffee</b></span>
-    </a>
-  </div>
+<header id="top">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="logo" href="#">M<b>.</b>Reznichenko</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
 </header>
 
-<main id="top">
+<main>
+  <section class="hero" aria-label="Intro">
+    <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+    <div class="rec mono"><span><i></i>Rec</span><span id="tc">00:00:00:00</span></div>
+    <div class="wrap">
+      <h1>Mariia<em>Reznichenko</em></h1>
+      <p class="tagline">Media Creator</p>
+      <p class="lede">Through my art I speak in narratives and feelings that unfold through visuals, sounds, and silences.</p>
+    </div>
+  </section>
 
-<!-- HERO -->
-<section class="hero" aria-roledescription="carousel" aria-label="Фото GL Coffee">
-  <h1 class="sr-only">GL Coffee — кав'ярня та бар у Desna Residence</h1>
-  <div class="car" id="car">
-    <div class="car-track" id="carTrack"></div>
-    <div class="car-ui">
-      <div class="dots" id="carDots"></div>
-      <div class="car-arrows">
-        <button type="button" data-car="-1" aria-label="Попереднє фото"><svg><use href="#i-left"/></svg></button>
-        <button type="button" data-car="1" aria-label="Наступне фото"><svg><use href="#i-right"/></svg></button>
+  <section id="about">
+    <div class="wrap">
+      <div class="head reveal"><span class="mono num">01</span><h2>About</h2><span class="mono">Scene / Take 1</span></div>
+      <div class="about">
+        <div class="portrait reveal" role="img" aria-label="Portrait of Mariia Reznichenko (photo coming soon)">
+          <span class="mono tr">ISO 800 · f/1.8</span>
+          <span class="mono">Portrait — coming soon</span>
+        </div>
+        <div class="about-text reveal">
+          <p class="big">I’m often the person people turn to when a <em>vision needs to become reality</em>.</p>
+          <p>Whether it’s developing a production plan from scratch, or taking a mass of finished material and giving it the structure it needs to tell its story.</p>
+          <p>I’m strong in my curiosity for a diversity of perspectives, and driven by a constant desire to explore new experiences and grow through them.</p>
+          <p class="pull">By colliding we are seen and heard — <span>I can turn your vision into reality.</span></p>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- BANNERS -->
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="banners">
-      <div class="banner reveal">
-        <img src="img/coffee/macarons.jpg" alt="Макарон у GL Coffee" loading="lazy">
-        <span class="kicker" style="color:#FFB38C">GL Coffee</span>
-        <h3>Свіжа випічка та десерти</h3>
-        <a href="https://instagram.com/gl__coffee" class="btn btn-cta" target="_blank" rel="noopener">Дивитись в Instagram</a>
+  <section id="work">
+    <div class="wrap">
+      <div class="head reveal"><span class="mono num">02</span><h2>Featured Creations</h2><span class="mono">Reel</span></div>
+      <div class="reel">
+        <a class="shot wide reveal" href="#work">
+          <div class="frame"><div class="fill f1"></div><span class="tc mono">A001 · 00:01:24:07</span><div class="play"><span></span></div></div>
+          <div class="cap"><h3>Project title</h3><span class="mono">Short film · Direction</span></div>
+        </a>
+        <a class="shot reveal" href="#work">
+          <div class="frame"><div class="fill f2"></div><span class="tc mono">B014 · 00:12:03:19</span><div class="play"><span></span></div></div>
+          <div class="cap"><h3>Project title</h3><span class="mono">Documentary · Edit</span></div>
+        </a>
+        <a class="shot reveal" href="#work">
+          <div class="frame"><div class="fill f3"></div><span class="tc mono">C007 · 00:04:51:02</span><div class="play"><span></span></div></div>
+          <div class="cap"><h3>Project title</h3><span class="mono">Interview · Camera</span></div>
+        </a>
+        <a class="shot third reveal" href="#work">
+          <div class="frame"><div class="fill f4"></div><span class="tc mono">D002 · 00:00:30:00</span><div class="play"><span></span></div></div>
+          <div class="cap"><h3>Project title</h3><span class="mono">Social</span></div>
+        </a>
+        <a class="shot third reveal" href="#work">
+          <div class="frame"><div class="fill f5"></div><span class="tc mono">E021 · 00:02:10:14</span><div class="play"><span></span></div></div>
+          <div class="cap"><h3>Project title</h3><span class="mono">Event</span></div>
+        </a>
+        <a class="shot third reveal" href="#work">
+          <div class="frame"><div class="fill f6"></div><span class="tc mono">F005 · 00:01:45:11</span><div class="play"><span></span></div></div>
+          <div class="cap"><h3>Project title</h3><span class="mono">Corporate</span></div>
+        </a>
       </div>
-      <div class="banner reveal">
-        <img src="img/coffee/latte.jpg" alt="Чашка кави з латте-артом у GL Coffee" style="object-position:50% 35%" loading="lazy">
-        <span class="kicker" style="color:#FFB38C">Кав'ярня / бар</span>
-        <h3>Кращий флетвайт</h3>
-        <p>Солодощі без цукру та коктейлі на основі кави.</p>
+      <p class="note mono">Work samples coming soon</p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="head reveal"><span class="mono num">03</span><h2>Skills</h2><span class="mono">Crew roles</span></div>
+      <div class="roles">
+        <div class="role reveal">
+          <span class="n">01 / DIR</span>
+          <h3>Film Direction &amp; Production</h3>
+          <ul><li>Concept Development</li><li>Screenwriting</li><li>Storyboarding</li><li>Shot Listing</li><li>Project Pitching &amp; Documentation</li><li>Assistant Directing</li></ul>
+        </div>
+        <div class="role reveal">
+          <span class="n">02 / CAM</span>
+          <h3>Camera</h3>
+          <ul><li>Camera Movements</li><li>Focus Pulling</li><li>Grip</li><li>Camera Assisting</li></ul>
+        </div>
+        <div class="role reveal">
+          <span class="n">03 / EDT</span>
+          <h3>Editing</h3>
+          <ul><li>Short Format</li><li>Documentaries</li><li>Interviews</li><li>Social Media</li><li>Corporate</li><li>Events</li><li>Dramaturgy &amp; Sequencing</li><li>Basic Color Grading</li><li>Motion Graphics</li></ul>
+        </div>
+      </div>
+      <div class="extras">
+        <div class="reveal">
+          <h4 class="mono">Software</h4>
+          <ul class="chips"><li>DaVinci Resolve</li><li>Premiere Pro</li><li>After Effects</li><li>Photoshop</li><li>Lightroom</li><li>Canva</li><li>CapCut</li></ul>
+        </div>
+        <div class="reveal">
+          <h4 class="mono">Cameras</h4>
+          <ul class="chips gear"><li>Sony</li><li>Blackmagic</li><li>Panasonic</li></ul>
+        </div>
+        <div class="reveal">
+          <h4 class="mono">Also some experience in</h4>
+          <ul class="chips soft"><li>Graphic Design</li><li>Audio Recording &amp; Editing</li><li>Lighting</li></ul>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- SERVICES -->
-<section id="services" style="padding-top:0" aria-roledescription="carousel" aria-label="Про GL Coffee">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Про нас</h2>
-      <div class="svc-arrows">
-        <button type="button" class="icon-btn" data-svc="-1" aria-label="Попередня картка"><svg><use href="#i-left"/></svg></button>
-        <button type="button" class="icon-btn" data-svc="1" aria-label="Наступна картка"><svg><use href="#i-right"/></svg></button>
+  <section id="education">
+    <div class="wrap">
+      <div class="head reveal"><span class="mono num">04</span><h2>Education</h2><span class="mono">München</span></div>
+      <div class="edu">
+        <div class="school reveal">
+          <span class="mono">Macromedia Academy München</span>
+          <h3>Mediengestaltung Bild&nbsp;&amp;&nbsp;Ton</h3>
+          <p>Media design for image and sound</p>
+        </div>
+        <div class="school reveal">
+          <span class="mono">Studienkolleg München</span>
+          <h3>Higher Education Entrance Qualification</h3>
+          <p>University entrance qualification</p>
+        </div>
       </div>
     </div>
-    <div class="svc-track reveal" id="svcTrack">
-      <article class="banner">
-        <video src="img/services/karaoke.mp4" poster="img/services/karaoke.jpg" muted loop playsinline preload="none" aria-label="Караоке у GL Coffee"></video>
-        <h3>Караоке без майдану</h3>
-      </article>
-      <article class="banner">
-        <img src="img/services/coworking.jpg" alt="Гість малює за дитячим столиком у GL Coffee" style="object-position:62% 50%" loading="lazy">
-        <h3>Коворкінг для ітішників</h3>
-      </article>
-      <article class="banner">
-        <video src="img/services/chickens.mp4" poster="img/services/chickens.jpg" muted loop playsinline preload="none" aria-label="Гостя у капелюсі-курці біля вітрини"></video>
-        <h3>Свіжі курочки</h3>
-      </article>
-      <article class="banner">
-        <img src="img/services/listen.jpg" alt="Гість за барною стійкою GL Coffee" loading="lazy">
-        <h3>Тут вас вислухають</h3>
-      </article>
-      <article class="banner">
-        <video src="img/services/guests.mp4" poster="img/services/guests.jpg" muted loop playsinline preload="none" aria-label="Гостя у хутряній шапці біля вітрини"></video>
-        <h3>Стильні гості</h3>
-      </article>
-      <article class="banner">
-        <img src="img/services/sparklers.jpg" alt="Гості з бенгальськими вогнями" loading="lazy">
-      </article>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- CONTACTS -->
-<section id="contacts">
-  <div class="wrap">
-    <div class="cta-box reveal">
-      <div>
-        <span class="kicker">Контакти</span>
-        <h2>Кав'ярня / бар Desna Residence</h2>
-        <p>Якісна та смачна кава, свіжа випічка та десерти, солодощі без цукру, коктейлі на основі кави.</p>
-      </div>
-      <div class="cta-actions">
-        <a class="btn btn-cta btn-block" href="https://instagram.com/gl__coffee" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#i-insta"/></svg>@gl__coffee</a>
-        <a class="btn btn-glass btn-block" href="https://g.co/kgs/Knacp7" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#i-pin"/></svg>GL Coffee у Google</a>
+  <section id="contact" class="contact">
+    <div class="wrap reveal">
+      <span class="mono">05 — Find me</span>
+      <h2>Let’s turn your <em>vision</em> into reality</h2>
+      <div class="links">
+        <a class="btn primary" href="https://www.instagram.com/ceruleeans/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          @ceruleeans
+        </a>
+        <span class="btn" aria-disabled="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          Email coming soon
+        </span>
       </div>
     </div>
-  </div>
-</section>
-
+  </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <div class="foot">
-      <div>
-        <a href="#top" class="logo"><img src="img/logo.png" alt="" width="42" height="42"><span><b>GL Coffee</b></span></a>
-        <p class="muted" style="max-width:340px;margin:14px 0 0">Кав'ярня / бар Desna Residence.</p>
-      </div>
-      <div><h4>Ми в мережі</h4><ul><li><a href="https://instagram.com/gl__coffee" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://g.co/kgs/Knacp7" target="_blank" rel="noopener">Google</a></li></ul></div>
-    </div>
-    <div class="copy"><span>© <span id="year"></span> GL Coffee</span></div>
-  </div>
+  <div class="wrap mono"><span>© <span id="yr">2026</span> Mariia Reznichenko</span><a href="#top" style="text-decoration:none">Back to top ↑</a></div>
 </footer>
 
 <script>
-const $ = (s, r=document) => r.querySelector(s);
-const $$ = (s, r=document) => [...r.querySelectorAll(s)];
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+(() => {
+  const header = document.querySelector('header');
+  const onScroll = () => header.classList.toggle('scrolled', scrollY > 40);
+  addEventListener('scroll', onScroll, {passive: true}); onScroll();
 
-/* ---------- hero carousel ---------- */
-(function(){
-  const SLIDES = [
-    { n:"Paris-Brest", d:"Фісташковий крем", img:"img/coffee/paris-brest.jpg", pos:"50% 50%", kick:"Десерти" },
-    { n:"Макарон", d:"План на осінь: не сумувати", img:"img/coffee/macarons.jpg", pos:"50% 50%", kick:"Десерти" },
-    { n:"Матча", d:"Ранок має смак матча", img:"img/coffee/matcha.jpg", pos:"50% 50%", kick:"Напої" },
-    { n:"Раф Халва", img:"img/coffee/raf-halva.jpg", pos:"50% 60%", kick:"Напої" },
-    { n:"Улюблене місце", d:"Кава. Люди.", img:"img/coffee/latte.jpg", pos:"50% 50%", kick:"GL Coffee" },
-  ];
-  const DUR = 6000, car = $("#car"), track = $("#carTrack"), dots = $("#carDots");
-  track.innerHTML = SLIDES.map((s, k) => {
-    return `<article class="slide${s.dark ? " dark" : ""}" aria-roledescription="slide" aria-label="${k + 1} з ${SLIDES.length}">
-      <div class="slide-photo"><img src="${s.img}" alt="${esc(s.n)}" style="object-position:${s.pos}" ${k < 2 ? `fetchpriority="${k ? "auto" : "high"}"` : `loading="lazy"`} decoding="async"></div>
-      <div class="slide-copy">
-        <span class="slide-kicker">${esc(s.kick)}</span>
-        <h2>${esc(s.n)}</h2>
-        ${s.d ? `<p>${esc(s.d)}</p>` : ""}
-        <div class="slide-buy"><a class="btn btn-cta" href="https://instagram.com/gl__coffee" target="_blank" rel="noopener">Instagram</a></div>
-      </div>
-    </article>`;
-  }).join("");
-  dots.innerHTML = SLIDES.map((s, k) => `<button type="button" aria-label="Слайд ${k + 1}: ${esc(s.n)}"><i></i></button>`).join("");
-  car.style.setProperty("--dur", DUR + "ms");
+  document.getElementById('yr').textContent = new Date().getFullYear();
 
-  let idx = 0, timer, holdUntil = 0;
-  const slides = $$(".slide", track), dotBtns = $$("button", dots);
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function mark(i){
-    idx = i;
-    slides.forEach((s, k) => s.classList.toggle("active", k === i));
-    dotBtns.forEach((d, k) => {
-      d.classList.toggle("done", k < i); d.classList.remove("on");
-      if (k === i){ void d.offsetWidth; d.classList.add("on"); }
-    });
-  }
-  function go(i){
-    i = (i + slides.length) % slides.length;
-    track.scrollTo({ left: i * track.clientWidth, behavior: reduce ? "auto" : "smooth" });
-    mark(i); schedule();
-  }
-  function schedule(){
-    clearTimeout(timer);
-    if (reduce) return;
-    timer = setTimeout(() => {
-      if (Date.now() < holdUntil || car.classList.contains("paused") || document.hidden) return schedule();
-      go(idx + 1);
-    }, DUR);
-  }
-  let st;
-  track.addEventListener("scroll", () => {
-    clearTimeout(st);
-    st = setTimeout(() => { const i = Math.round(track.scrollLeft / track.clientWidth); if (i !== idx){ mark(i); schedule(); } }, 90);
-  }, { passive:true });
-  track.addEventListener("pointerdown", () => { holdUntil = Date.now() + 8000; });
-  car.addEventListener("mouseenter", () => car.classList.add("paused"));
-  car.addEventListener("mouseleave", () => { car.classList.remove("paused"); schedule(); });
-  dotBtns.forEach((d, k) => d.onclick = () => go(k));
-  $$("[data-car]").forEach(b => b.onclick = () => go(idx + +b.dataset.car));
-  addEventListener("resize", () => track.scrollTo({ left: idx * track.clientWidth }));
-  mark(0); schedule();
+  // running timecode at 25 fps
+  const tc = document.getElementById('tc'), t0 = performance.now(), p = n => String(n).padStart(2, '0');
+  const tick = () => {
+    const f = Math.floor((performance.now() - t0) / 40);
+    tc.textContent = `${p(Math.floor(f / 90000) % 24)}:${p(Math.floor(f / 1500) % 60)}:${p(Math.floor(f / 25) % 60)}:${p(f % 25)}`;
+    requestAnimationFrame(tick);
+  };
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) tick();
+
+  const els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), {threshold: .12, rootMargin: '0px 0px -40px 0px'});
+  els.forEach(e => io.observe(e));
 })();
-
-/* ---------- services carousel ---------- */
-(function(){
-  const track = $("#svcTrack"), reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  $$("[data-svc]").forEach(b => b.onclick = () => {
-    const step = track.firstElementChild.offsetWidth + 16;
-    const end = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
-    const left = +b.dataset.svc > 0 && end ? 0 : track.scrollLeft + step * b.dataset.svc;
-    track.scrollTo({ left, behavior: reduce ? "auto" : "smooth" });
-  });
-  if (reduce) return;
-  const seen = new IntersectionObserver(es => es.forEach(en => {
-    if (en.isIntersecting) en.target.play().catch(() => {}); else en.target.pause();
-  }), { threshold:.6 });
-  $$("video", track).forEach(v => seen.observe(v));
-})();
-
-/* ---------- header, reveal ---------- */
-const onScroll = () => $("#nav").classList.toggle("scrolled", scrollY > 8);
-addEventListener("scroll", onScroll, { passive:true });
-const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold:.12 });
-$$(".reveal").forEach(el => io.observe(el));
-
-$("#year").textContent = new Date().getFullYear();
-onScroll();
 </script>
 </body>
 </html>

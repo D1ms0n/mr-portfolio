@@ -1,9 +1,10 @@
 # mr-portfolio
 
-Сайт кав'ярні / бару GL Coffee (Desna Residence). Фото з Instagram [@gl__coffee](https://instagram.com/gl__coffee).
+Portfolio site for Mariia Reznichenko, media creator.
 
-- `index.html`: сторінка, стилі й логіка
-- `img/coffee/`: фото
-- `fonts/`: шрифти Onest і Unbounded (OFL), щоб не залежати від Google Fonts
+- `index.html`: the page, styles and scripts
+- `fonts/`: Onest (OFL), self-hosted so the site doesn't depend on Google Fonts
 
-Хоститься на GitHub Pages: https://d1ms0n.github.io/mr-portfolio/
+Photos, the portrait and work samples are placeholders for now.
+
+Hosted on GitHub Pages: https://d1ms0n.github.io/mr-portfolio/
