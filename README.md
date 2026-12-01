@@ -3,8 +3,9 @@
 Portfolio site for Mariia Reznichenko, media creator.
 
 - `index.html`: the page, styles and scripts
-- `fonts/`: Onest (OFL), self-hosted so the site doesn't depend on Google Fonts
+- `img/`: graphics and textures from the moodboard
+- `fonts/`: Onest (OFL), self-hosted; Bodoni Moda and Pinyon Script load from Google Fonts
 
-Photos, the portrait and work samples are placeholders for now.
+The portrait, stills and featured work are placeholders for now.
 
 Hosted on GitHub Pages: https://d1ms0n.github.io/mr-portfolio/
